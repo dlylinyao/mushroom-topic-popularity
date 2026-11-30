@@ -1,6 +1,17 @@
-# Mu-SHROOM Wikipedia Popularity & Link Topology Pipeline
+# Wikipedia Topic Popularity and LLM Hallucination in Mu-SHROOM
 
-Extracts Wikipedia traffic, edit dynamics, page length, and link topology metrics for all languages in the **Mu-SHROOM** dataset (`validation`: 499 rows, `test`: 1,902 rows).
+**Research question:** Are LLM outputs about less prominent Wikipedia topics more hallucinated, across the 14 languages of Mu-SHROOM ([SemEval-2025 Task 3](https://aclanthology.org/2025.semeval-1.322))?
+
+This repository contains:
+
+1. a **metadata pipeline** that adds Wikipedia traffic, edit, page length and link topology features to every item of the Mu-SHROOM `validation` (499 items) and `test` (1,902 items) splits, and
+2. the **statistical analysis** relating these features to three hallucination measures (hard ratio, soft ratio, annotator proportion).
+
+**Main findings**
+
+* All six features correlate negatively with all three measures (pooled Spearman ρ = −0.09 to −0.22, all p < 10⁻⁴).
+* The effect is small: after controlling for language, model and output length, Wikipedia metadata adds only 2–3 points of R².
+* Page length and incoming links are the most informative features. A topic one SD more prominent (PC1) has a 5.1 pp lower hard ratio.
 
 ---
 
