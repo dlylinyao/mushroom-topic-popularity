@@ -1,0 +1,17 @@
+target,model,predictors,CV_R2,CV_R2_fold_sd,CV_MAE
+Char_Ratio_Hard,OLS,Language only,0.1372,0.0414,0.202
+Char_Ratio_Hard,Fractional logit,Language only,0.1372,0.0414,0.202
+Char_Ratio_Hard,OLS,Metadata only,0.0414,0.0104,0.2182
+Char_Ratio_Hard,Fractional logit,Metadata only,0.042,0.011,0.2181
+Char_Ratio_Hard,OLS,Metadata + language,0.1558,0.0428,0.1997
+Char_Ratio_Hard,Fractional logit,Metadata + language,0.1561,0.0426,0.1995
+Char_Ratio_Hard,OLS,Metadata + language + model_id,0.1541,0.0473,0.1997
+Char_Ratio_Hard,Fractional logit,Metadata + language + model_id,0.1553,0.0477,0.1993
+Ann_Proportion_Soft,OLS,Language only,0.1557,0.0505,0.1744
+Ann_Proportion_Soft,Fractional logit,Language only,0.1557,0.0505,0.1744
+Ann_Proportion_Soft,OLS,Metadata only,0.0414,0.0104,0.1896
+Ann_Proportion_Soft,Fractional logit,Metadata only,0.0417,0.0109,0.1895
+Ann_Proportion_Soft,OLS,Metadata + language,0.1757,0.0511,0.1719
+Ann_Proportion_Soft,Fractional logit,Metadata + language,0.1759,0.051,0.1718
+Ann_Proportion_Soft,OLS,Metadata + language + model_id,0.1777,0.0528,0.1717
+Ann_Proportion_Soft,Fractional logit,Metadata + language + model_id,0.1784,0.053,0.1715

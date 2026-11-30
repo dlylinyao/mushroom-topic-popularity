@@ -3,3 +3,9 @@ pandas
 pyarrow
 requests
 tqdm
+numpy
+scipy
+matplotlib
+seaborn
+statsmodels
+scikit-learn

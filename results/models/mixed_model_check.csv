@@ -1,0 +1,13 @@
+target,term,effect_pp,p,var_language,var_model_in_language,var_residual
+Char_Ratio_Hard,Page length,-3.47144,4e-05,0.01013,0.00373,0.05116
+Char_Ratio_Hard,Views (30d),-0.96446,0.2433,0.01013,0.00373,0.05116
+Char_Ratio_Hard,Inlinks,-2.00076,0.01956,0.01013,0.00373,0.05116
+Char_Ratio_Hard,Outlinks,-0.49191,0.56748,0.01013,0.00373,0.05116
+Char_Ratio_Hard,Extlinks,1.02842,0.13089,0.01013,0.00373,0.05116
+Char_Ratio_Hard,Any edit (30d),0.53014,0.68056,0.01013,0.00373,0.05116
+Char_Ratio_Soft,Page length,-2.93802,4e-05,0.00835,0.00319,0.03666
+Char_Ratio_Soft,Views (30d),-0.54551,0.43602,0.00835,0.00319,0.03666
+Char_Ratio_Soft,Inlinks,-2.16189,0.00289,0.00835,0.00319,0.03666
+Char_Ratio_Soft,Outlinks,-0.26228,0.71892,0.00835,0.00319,0.03666
+Char_Ratio_Soft,Extlinks,0.57168,0.32138,0.00835,0.00319,0.03666
+Char_Ratio_Soft,Any edit (30d),0.42139,0.69917,0.00835,0.00319,0.03666
