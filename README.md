@@ -6,9 +6,26 @@ Extracts Wikipedia traffic, edit dynamics, page length, and link topology metric
 
 ## 📌 Data Snapshot & Reproducibility
 
-* **Observation Window (UTC)**: `2026-08-16` to `2026-09-14` (30 days baseline snapshot)
+* **Observation Window (UTC)**: `2026-08-16` to `2026-09-14` (30 days) for page views and edits. Page length and link counts describe the current page version at retrieval time (September–October 2026).
 * **Entities Cached**: 2,385 unique multilingual Wikipedia pages saved in `wiki_cache_multilingual.json`.
 * **Execution**: Running with the local cache takes **~1 second** (offline & reproducible); without cache, it re-fetches from Wikimedia and Toolforge APIs with rate limiting.
+
+---
+
+## 🗂️ Repository Layout
+
+```
+collect_wiki_metadata.py      # Step 0: Wikipedia metadata pipeline (uses the cache below)
+wiki_cache_multilingual.json  # cached API responses for 2,385 pages
+data/                         # Mu-SHROOM + metadata (val/test) and the merged analysis table
+analysis/                     # Steps 1–4: current analysis scripts
+results/
+  descriptive/                # correlations, heatmaps, trend plots, feature joint distributions
+  models/                     # nested models, feature effects, mixed-model check
+  models_cv_previous/         # earlier 5-fold CV model (kept for comparison)
+tools/verify_val_en.py        # spot check of link metrics on the English validation set
+legacy/                       # superseded scripts and figures (see legacy/README.md)
+```
 
 ---
 
@@ -19,10 +36,25 @@ Extracts Wikipedia traffic, edit dynamics, page length, and link topology metric
 pip install -r requirements.txt
 ```
 
-2. Run pipeline (exports to `data/`):
+2. Collect Wikipedia metadata (exports to `data/`; run from the repository root):
 ```bash
 python collect_wiki_metadata.py
 ```
+
+3. Run the analysis (each script can be run from any directory):
+```bash
+python analysis/01_prepare_dataset.py        # -> data/full_analysis_dataset.csv
+python analysis/02_correlations_and_plots.py # -> results/descriptive/
+python analysis/03_models.py                 # -> results/models/
+python analysis/04_previous_cv_model.py      # -> results/models_cv_previous/
+```
+
+| Script | What it does |
+| :--- | :--- |
+| `01_prepare_dataset.py` | Merges val + test, computes the three hallucination measures (hard ratio, soft ratio, annotator proportion) and log-transformed features. |
+| `02_correlations_and_plots.py` | Pooled and per-language Spearman correlations (Bonferroni over 84 tests), heatmaps, binned trend plots, feature joint distributions. |
+| `03_models.py` | Nested OLS / binomial GLM models (language → model → language × model → output length → metadata), per-feature effects, prominence score (PC1), mixed-model robustness check. |
+| `04_previous_cv_model.py` | Earlier model with 5-fold cross-validation by page, kept to compare with the revised design. |
 
 ---
 
@@ -30,6 +62,7 @@ python collect_wiki_metadata.py
 
 * `val_all_with_pop.parquet` / `.csv` (499 rows)
 * `test_all_with_pop.parquet` / `.csv` (1,902 rows)
+* `full_analysis_dataset.csv` (2,401 rows; created by `analysis/01_prepare_dataset.py`)
 
 *Row order and indices of the original Mu-SHROOM dataset are strictly preserved.*
 
@@ -39,8 +72,8 @@ python collect_wiki_metadata.py
 
 The pipeline appends 16 strictly aligned metadata features after the original Mu-SHROOM columns:
 
-| Column | Type | Category | Description |
-| :--- | :---: | :---: | :--- |
+| Column | Type | Description |
+| :--- | :---: | :--- |
 | `views_30d` | `int` | Total human pageviews over the 30-day window. |
 | `daily_avg` | `int` | Average daily pageviews over the 30-day window. |
 | `edits_30d` | `int` | Total revisions made within the 30-day window. |

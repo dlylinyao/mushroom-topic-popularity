@@ -13,3 +13,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+# Private notes, slides and drafts (kept locally, not published)
+notes/
+
